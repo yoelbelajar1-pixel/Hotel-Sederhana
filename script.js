@@ -45,3 +45,66 @@ function updatePreviewKamar() {
 }
 
 selectKamar.addEventListener("change", updatePreviewKamar);
+// ============================
+// DATA LOGIN
+// ============================
+
+const akun = [
+    {
+        username: "admin",
+        password: "admin123",
+        role: "admin"
+    },
+    {
+        username: "pengguna",
+        password: "user123",
+        role: "pengguna"
+    },
+    {
+        username: "internal",
+        password: "internal123",
+        role: "internal"
+    }
+];
+
+// ============================
+// LOGIN
+// ============================
+
+const form = document.getElementById("loginForm");
+
+if(form){
+
+    form.addEventListener("submit", function(e){
+
+        e.preventDefault();
+
+        const username = document.getElementById("username").value.trim();
+        const password = document.getElementById("password").value.trim();
+
+        const user = akun.find(function(data){
+
+            return data.username === username &&
+                   data.password === password;
+
+        });
+
+        if(user){
+
+            localStorage.setItem("login","true");
+            localStorage.setItem("role",user.role);
+            localStorage.setItem("username",user.username);
+
+            alert("Login berhasil sebagai " + user.role);
+
+            window.location.href="index.html";
+
+        }else{
+
+            alert("Username atau Password salah!");
+
+        }
+
+    });
+
+}
