@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pesan Kamar - Hotel Sederhana</title>
+  <link rel="stylesheet" href="css.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="logo">
+        <img src="https://i.pinimg.com/474x/de/f7/b6/def7b694904830d5804ee5975b69e9ed.jpg" alt="Logo Hotel Sederhana" class="logo-image">
+        <span>Hotel Sederhana</span>
+      </a>
+
+      <nav class="site-nav">
+        <a href="index.html">Beranda</a>
+        <a href="pesan.html" class="active">Pesan Kamar</a>
+        <a href="fasilitas.html">Fasilitas</a>
+        <a href="tentang.html">Tentang Hotel</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="container">
+        <h1>Pesan Kamar</h1>
+        <p class="section-desc">Silakan isi tanggal check-in, check-out, dan pilih jenis kamar.</p>
+
+        <div class="booking-layout">
+          <form class="booking-form" action="konfirmasi.html" method="get">
+            <label for="checkin">Tanggal Check In</label>
+            <input type="date" id="checkin" name="checkin" required>
+
+            <label for="checkout">Tanggal Check Out</label>
+            <input type="date" id="checkout" name="checkout" required>
+
+            <label for="room">Pilih Kamar</label>
+            <select id="room" name="room">
+              <option value="">-- Pilih Kamar --</option>
+              <option value="standar">Kamar Standar</option>
+              <option value="deluxe">Kamar Deluxe</option>
+              <option value="exclusive">Kamar Exclusive</option>
+            </select>
+
+            <button type="submit" class="btn btn-primary">Pesan</button>
+          </form>
+
+          <div class="room-preview" id="roomPreview">
+            <img id="roomImage" src="https://images.tokopedia.net/blog-tokopedia-com/uploads/2020/02/feature-image-sumber-gambar-Pixabay-13.jpg" alt="Preview Kamar">
+            <h3 id="roomTitle">Pilih kamar terlebih dahulu</h3>
+            <p id="roomDesc">Setelah Anda memilih jenis kamar, gambar dan deskripsi kamar akan tampil di sini.</p>
+          </div>
+        </div>
+
+        <div class="back-area">
+          <a href="index.html" class="btn btn-outline">Kembali ke Beranda</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
