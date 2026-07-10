@@ -326,7 +326,6 @@ p {
     flex-direction: column;
     align-items: flex-start;
   }
-
   .hero-content,
   .soft-bg .container,
   .about-box,
@@ -334,7 +333,6 @@ p {
   .booking-form {
     padding: 20px;
   }
-
   .site-nav a,
   .navbar nav a,
   .btn {
@@ -343,81 +341,331 @@ p {
   }
 }
 
-
-/* ANIMATIONS */
-@keyframes fadeUp{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:translateY(0)}}
-@keyframes fadeLeft{from{opacity:0;transform:translateX(-60px)}to{opacity:1;transform:translateX(0)}}
-@keyframes zoomIn{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:scale(1)}}
-.navbar{animation:fadeUp .8s ease}
-.hero-content{
-  animation:fadeLeft 1s ease
-}
-.hero-content h1,
-.hero-content p,
-.hero-buttons,
-.card,.info-box{opacity:0}
-.hero-content h1{
-  animation:fadeUp .8s ease .3s 
-  forwards
-}
-.hero-content p{
-  animation:fadeUp .8s ease .6s 
-  forwards
-}
-.hero-buttons{
-  animation: fadeUp .8s ease .9s 
-  forwards
-}
-.card{animation: zoomIn .8s ease forwards;
-  transition:.35s
+/*login*/
+.login-page{
+    margin:0;
+    padding:0;
+    font-family:Arial, Helvetica, sans-serif;
+    background:#f5efe6;
+    height:100vh;
 }
 
-.card:nth-child(1){
-  animation-delay:
-  .4s
+.login-wrapper{
+    width:100%;
+    height:100vh;
+    display:flex;
 }
 
-.card:nth-child(2){
+/* =======================
+   KIRI
+======================= */
 
-  animation-delay:.7s
-
+.login-left{
+    flex:1;
+    background-image:url("https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1200&q=80");
+    background-size:cover;
+    background-position:center;
+    position:relative;
 }
 
-.card:nth-child(3){
-
-  animation-delay:1s
+.login-overlay{
+    width:100%;
+    height:100%;
+    background:rgba(46,29,18,.65);
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    padding:70px;
+    box-sizing:border-box;
 }
 
-.info-box{
-  animation:fadeUp .8s 
-  ease forwards;transition:.35s
+.login-overlay h1{
+    color:white;
+    font-size:48px;
+    margin-bottom:20px;
 }
-.info-box:nth-child(1){
-  animation-delay:.5s
+
+.login-overlay p{
+    color:white;
+    font-size:18px;
+    line-height:30px;
+    max-width:500px;
 }
-.info-box:nth-child(2){
-  animation-delay:.8s}
 
-.info-box:nth-child(3){
+/* =======================
+   KANAN
+======================= */
 
-  animation-delay:1.1s
+.login-right{
+    width:430px;
+    background:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    box-shadow:-5px 0 20px rgba(0,0,0,.08);
+}
+
+.login-box{
+    width:330px;
+}
+.login-box h2{
+    text-align:center;
+    color:#6f4e37;
+    margin-bottom:35px;
+    font-size:34px;
+}
+
+/* =======================
+   FORM
+======================= */
+
+.login-group{
+    margin-bottom:20px;
+}
+
+.login-group label{
+    display:block;
+    margin-bottom:8px;
+    font-weight:bold;
+    color:#6f4e37;
+}
+
+.login-group input,
+.login-group select{
+
+    width:100%;
+    padding:13px 15px;
+    border:1px solid #ddd;
+    border-radius:8px;
+    font-size:15px;
+    outline:none;
+    transition:.3s;
+    box-sizing:border-box;
+}
+
+.login-group input:focus,
+.login-group select:focus{
+    border:1px solid #8b5e3c;
+    box-shadow:0 0 8px rgba(139,94,60,.2);
+}
+
+/* =======================
+   BUTTON
+======================= */
+
+.login-btn{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:8px;
+    background:#8b5e3c;
+    color:white;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.3s;
+}
+.login-btn:hover{
+    background:#6f4e37;
+}
+
+/* =======================
+   PESAN
+======================= */
+
+#loginMessage{
+    text-align:center;
+    margin-top:20px;
+    font-weight:bold;
+    min-height:25px;
+}
+
+/* =======================
+   RESPONSIVE
+======================= */
+
+@media(max-width:900px){
+.login-wrapper{
+    flex-direction:column;
+}
+
+.login-left{
+    height:300px;
+}
+
+.login-right{
+    width:100%;
+    height:auto;
+    padding:50px 0;
+}
+
+.login-overlay{
+    padding:40px;
+}
+
+.login-overlay h1{
+    font-size:36px;
+}
+}
+
+@media(max-width:500px){
+.login-box{
+    width:90%;
+}
+.login-overlay{
+    padding:25px;
+}
+.login-overlay h1{
+    font-size:30px;
+}
+.login-overlay p{
+    font-size:15px;
+    line-height:25px;
+}
+}
+
+/*login menu*/
+.login-menu{
+    background:#8b5e3c;
+    color:#fff !important;
+    border-radius:6px;
+    padding:8px 16px;
+    transition:0.3s;
+}
+
+.login-menu:hover{
+    background:#6f4e37;
+}
+
+/*balik beranda*/
+.back-btn{
+    width:100%;
+    margin-top:15px;
+    padding:15px;
+    border:2px solid #8b5e3c;
+    background:#fff;
+    color:#8b5e3c;
+    border-radius:8px;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.back-btn:hover{
+    background:#8b5e3c;
+    color:#fff;
+}
+
+/* ===========================
+   ANIMASI HALAMAN
+=========================== */
+
+body{
+    animation: pageFade .8s ease;
+}
+
+@keyframes pageFade{
+    from{
+        opacity:0;
+        transform:translateY(25px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/*animasi navbar*/
+.navbar{
+    animation: navbarDown .8s ease;
+}
+
+@keyframes navbarDown{
+    from{
+        opacity:0;
+        transform:translateY(-40px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+/*animasi hero*/
+.hero{
+    animation: heroLeft 1s ease;
+}
+
+@keyframes heroLeft{
+    from{
+        opacity:0;
+        transform:translateX(-70px);
+    }
+    to{
+        opacity:1;
+        transform:translateX(0);
+    }
+}
+
+/*animasi cards*/
+.card,
+.info-box,
+.room-preview,
+.booking-form,
+.confirm-box{
+
+    animation: cardUp 1s ease;
+}
+
+@keyframes cardUp{
+    from{
+        opacity:0;
+        transform:translateY(40px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/*animasi footer*/
+.footer{
+    animation: footerUp 1.2s ease;
+}
+
+@keyframes footerUp{
+    from{
+        opacity:0;
+        transform:translateY(60px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/*hover card*/
+.card,
+.info-box,
+.room-preview{
+    transition:.35s;
 }
 .card:hover,
-.info-box:hover{
+.info-box:hover,
+.room-preview:hover{
+    transform:translateY(-10px);
+    box-shadow:0 15px 30px rgba(0,0,0,.15);
+}
 
-  transform:translateY(-8px);
-  box-shadow:0 12px 25px rgba(0,0,0,.18)
+/*hover tombol*/
+.btn,
+.login-btn,
+.back-btn{
+    transition:.3s;
 }
-.btn,.site-nav a,
-.logo-image{
-  transition:.3s
-}
-.btn:hover{
-  transform:scale(1.05)
-}
-.site-nav a:hover{
-  transform:translateY(-3px)
-}
-.logo-image:hover{
-  transform:rotate(360deg)
+.btn:hover,
+.login-btn:hover,
+.back-btn:hover{
+    transform:scale(1.05);
 }
