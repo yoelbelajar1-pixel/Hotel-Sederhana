@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Detail Kamar</title>
+
+<link rel="stylesheet" href="css.css">
+
+<style>
+
+.detail{
+    max-width:1100px;
+    margin:60px auto;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:40px;
+    align-items:center;
+}
+
+.detail img{
+    width:100%;
+    border-radius:15px;
+}
+
+.info h1{
+    margin-bottom:15px;
+}
+
+.info p{
+    line-height:1.8;
+    margin-bottom:20px;
+}
+
+.fasilitas{
+    margin:20px 0;
+}
+
+.fasilitas li{
+    margin-bottom:10px;
+}
+
+.harga{
+    font-size:30px;
+    font-weight:bold;
+    color:#0077cc;
+    margin-bottom:25px;
+}
+
+.btn{
+    padding:12px 24px;
+    text-decoration:none;
+    background:#0077cc;
+    color:white;
+    border-radius:8px;
+    display:inline-block;
+}
+
+@media(max-width:768px){
+.detail{
+grid-template-columns:1fr;
+}
+}
+
+</style>
+
+</head>
+<body>
+
+<div class="detail">
+
+<img id="gambar">
+
+<div class="info">
+
+<h1 id="judul"></h1>
+
+<p id="deskripsi"></p>
+
+<ul class="fasilitas" id="fasilitas"></ul>
+
+<div class="harga" id="harga"></div>
+
+<a href="pesan.html" class="btn">Pesan Sekarang</a>
+
+</div>
+
+</div>
+
+<script>
+
+const dataKamar={
+
+standar:{
+gambar:"https://images.tokopedia.net/blog-tokopedia-com/uploads/2020/02/feature-image-sumber-gambar-Pixabay-13.jpg",
+judul:"Kamar Standar",
+deskripsi:"Kamar Standar cocok bagi tamu yang menginginkan kenyamanan dengan harga yang terjangkau. Dilengkapi tempat tidur yang nyaman serta suasana tenang.",
+harga:"Rp300.000 / malam",
+fasilitas:[
+"✔ AC",
+"✔ TV LED",
+"✔ WiFi Gratis",
+"✔ Kamar Mandi Dalam",
+"✔ Air Mineral",
+"✔ Lemari"
+]
+},
+
+deluxe:{
+gambar:"https://backend.parador-hotels.com/wp-content/uploads/2023/04/Deluxe-Room-Artinya-Apa.jpg",
+judul:"Kamar Deluxe",
+deskripsi:"Kamar Deluxe menawarkan ruangan lebih luas dengan desain modern. Sangat cocok untuk pasangan maupun perjalanan bisnis.",
+harga:"Rp500.000 / malam",
+fasilitas:[
+"✔ Queen Bed",
+"✔ Smart TV",
+"✔ AC",
+"✔ WiFi Cepat",
+"✔ Mini Bar",
+"✔ Shower Air Panas",
+"✔ Meja Kerja"
+]
+},
+
+exclusive:{
+gambar:"https://images.trvl-media.com/lodging/21000000/20360000/20357000/20356957/808a8b98.jpg?impolicy=resizecrop&rw=575&rh=575&ra=fill",
+judul:"Kamar Exclusive",
+deskripsi:"Kamar Exclusive merupakan pilihan terbaik dengan ruang yang sangat luas dan fasilitas premium sehingga memberikan pengalaman menginap yang mewah.",
+harga:"Rp850.000 / malam",
+fasilitas:[
+"✔ King Size Bed",
+"✔ Smart TV 55 Inch",
+"✔ Netflix",
+"✔ Bathtub",
+"✔ Coffee Maker",
+"✔ Mini Bar",
+"✔ Balkon",
+"✔ Sofa",
+"✔ Breakfast Gratis"
+]
+}
+
+};
+
+const params=new URLSearchParams(window.location.search);
+const tipe=params.get("tipe");
+
+const kamar=dataKamar[tipe];
+
+document.getElementById("gambar").src=kamar.gambar;
+document.getElementById("judul").textContent=kamar.judul;
+document.getElementById("deskripsi").textContent=kamar.deskripsi;
+document.getElementById("harga").textContent=kamar.harga;
+
+let html="";
+kamar.fasilitas.forEach(item=>{
+html+=`<li>${item}</li>`;
+});
+
+document.getElementById("fasilitas").innerHTML=html;
+
+</script>
+
+</body>
+</html>
